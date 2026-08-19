@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Button } from '../components/Button'
 import { MonitorLayout } from '../components/MonitorLayout'
+import { LogoMark } from '../components/LogoMark'
+import { AuroraBackground } from '../components/AuroraBackground'
 import { api } from '../lib/ipc'
 import { useSettingsStore } from '../stores/useSettingsStore'
 import { useWorkspaceStore } from '../stores/useWorkspaceStore'
@@ -56,8 +58,8 @@ export function OnboardingWizard({ onFinish }: OnboardingWizardProps) {
 
   return (
     <div className="drag-region h-screen w-screen flex items-center justify-center bg-base-950 relative overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(99,102,241,0.12),transparent_55%)]" />
-      <div className="no-drag relative panel w-full max-w-lg p-8 animate-scale-in">
+      <AuroraBackground />
+      <div className="no-drag relative panel shadow-glow w-full max-w-lg p-8 animate-scale-in">
         <div className="flex items-center justify-center gap-1.5 mb-6">
           {Array.from({ length: STEP_COUNT }).map((_, i) => (
             <div
@@ -71,7 +73,7 @@ export function OnboardingWizard({ onFinish }: OnboardingWizardProps) {
 
         {step === 0 && (
           <div className="text-center animate-fade-in">
-            <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-accent-400 to-accent-600 shadow-glow mb-5" />
+            <LogoMark size={56} rounded={16} glow className="mx-auto mb-5" />
             <h1 className="text-xl font-semibold text-zinc-100">Welcome to DeskFlow</h1>
             <p className="mt-2 text-sm text-zinc-500 leading-relaxed">
               Save your desktop setups and launch your entire workspace — apps, sites, and window

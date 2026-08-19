@@ -15,7 +15,8 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "lint": "tsc --noEmit -p tsconfig.json",
-    "generate:keys": "tsx scripts/generateLicenseKeys.ts"
+    "generate:keys": "tsx scripts/generateLicenseKeys.ts",
+    "generate:icons": "node scripts/generateIcons.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -31,7 +32,9 @@
     "electron": "^31.0.0",
     "electron-builder": "^24.13.3",
     "electron-vite": "^2.3.0",
+    "png-to-ico": "^3.0.2",
     "postcss": "^8.4.38",
+    "sharp": "^0.35.3",
     "tailwindcss": "^3.4.4",
     "tsx": "^4.16.2",
     "typescript": "^5.5.2",

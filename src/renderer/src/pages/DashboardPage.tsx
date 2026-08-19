@@ -7,9 +7,12 @@ import { StatCard } from '../components/StatCard'
 import { EmptyState } from '../components/EmptyState'
 import { Button } from '../components/Button'
 import { ConfirmDialog } from '../components/ConfirmDialog'
-import { timeOfDayGreeting } from '../lib/greeting'
+import { NewWorkspaceModal } from '../components/NewWorkspaceModal'
+import { timeOfDayGreeting, timeOfDayIcon } from '../lib/greeting'
 import { formatRelativeTime } from '../lib/format'
 import { api } from '../lib/ipc'
+import { AuroraBackground } from '../components/AuroraBackground'
+import type { Workspace } from '@shared/types/workspace'
 
 export function DashboardPage() {
   const { workspaces, load, launch, remove, duplicate } = useWorkspaceStore()
@@ -19,6 +22,7 @@ export function DashboardPage() {
   const [monitorCount, setMonitorCount] = useState<number | null>(null)
   const [runningCount, setRunningCount] = useState<number | null>(null)
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null)
+  const [createModalOpen, setCreateModalOpen] = useState(false)
 
   useEffect(() => {
     load()
@@ -33,18 +37,27 @@ export function DashboardPage() {
     .slice(0, 4)
 
   return (
-    <div className="p-8 space-y-8 animate-fade-in">
-      <div>
-        <h1 className="text-2xl font-semibold text-zinc-100">{timeOfDayGreeting()}</h1>
-        <p className="text-sm text-zinc-500 mt-1">Launch your perfect workspace.</p>
+    <div className="animate-fade-in">
+      <div className="relative overflow-hidden border-b border-white/[0.05]">
+        <AuroraBackground variant="hero" />
+        <div className="relative px-8 pt-10 pb-8 space-y-8">
+          <div>
+            <h1 className="text-3xl font-semibold text-zinc-100 tracking-tight flex items-center gap-3">
+              {timeOfDayGreeting()}
+              <span className="text-2xl">{timeOfDayIcon()}</span>
+            </h1>
+            <p className="text-sm text-zinc-500 mt-1.5">Launch your perfect workspace.</p>
+          </div>
+
+          <div className="grid grid-cols-3 gap-4">
+            <StatCard label="Monitors" value={monitorCount ?? '—'} icon="🖥" />
+            <StatCard label="Running Apps" value={runningCount ?? '—'} icon="▣" />
+            <StatCard label="Saved Workspaces" value={workspaces.length} icon="📁" />
+          </div>
+        </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-4">
-        <StatCard label="Monitors" value={monitorCount ?? '—'} icon="🖥" />
-        <StatCard label="Running Apps" value={runningCount ?? '—'} icon="▣" />
-        <StatCard label="Saved Workspaces" value={workspaces.length} icon="📁" />
-      </div>
-
+      <div className="p-8 space-y-8">
       <section>
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-sm font-semibold text-zinc-300">Quick Launch</h2>
@@ -61,7 +74,7 @@ export function DashboardPage() {
             title="No workspaces yet."
             description="Create your first workspace and launch your entire desktop with one click."
             action={
-              <Button variant="primary" onClick={() => openEditor(null)}>
+              <Button variant="primary" onClick={() => setCreateModalOpen(true)}>
                 Create Workspace
               </Button>
             }
@@ -113,6 +126,17 @@ export function DashboardPage() {
           setConfirmDeleteId(null)
         }}
       />
+
+      <NewWorkspaceModal
+        open={createModalOpen}
+        mode="blank"
+        onClose={() => setCreateModalOpen(false)}
+        onCreated={(workspace: Workspace) => {
+          setCreateModalOpen(false)
+          openEditor(workspace.id)
+        }}
+      />
+      </div>
     </div>
   )
 }

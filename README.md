@@ -152,11 +152,21 @@ npm run test            # run the Vitest suite once
 npm run test:watch     # run tests in watch mode
 npm run typecheck       # tsc --noEmit
 npm run generate:keys   # regenerate the 100 license keys (overwrites the current batch)
+npm run generate:icons  # re-rasterize build/logo.svg into build/icon.ico + icon.png
 ```
 
-Drop a real `build/icon.ico` (256×256) in `build/` to brand the installer, tray icon, and
-window icon — without one, electron-builder falls back to its default icon and the tray icon
-is blank.
+## Branding
+
+`build/logo.svg` is the source of DeskFlow's mark (a 2×2 tile grid on an indigo gradient
+square, standing in for arranged app windows). `npm run generate:icons` rasterizes it into
+`build/icon.ico` (multi-resolution — 16 through 256px) and `build/icon.png`, using `sharp` +
+`png-to-ico`. electron-builder embeds `build/icon.ico` into the installer, the packaged `.exe`,
+its taskbar/Start Menu/Add-or-Remove-Programs icon, and the tray icon
+(`src/main/tray/trayService.ts`) and main window icon (`src/main/windows/mainWindow.ts`) both
+load it directly. The renderer uses its own inline SVG copy of the same mark
+(`src/renderer/src/components/LogoMark.tsx`) rather than the rasterized file, so it stays crisp
+at any size. Edit `logo.svg`, then re-run `npm run generate:icons` and update `LogoMark.tsx` to
+match if you change the design.
 
 ## Security notes
 

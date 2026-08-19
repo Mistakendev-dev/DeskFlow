@@ -17,6 +17,7 @@ export function createMainWindow(): BrowserWindow {
     minWidth: 1000,
     minHeight: 640,
     show: false,
+    icon: join(__dirname, '../../build/icon.ico'),
     frame: false,
     titleBarStyle: 'hidden',
     titleBarOverlay: { color: '#0c0c0f', symbolColor: '#c9cad1', height: 40 },
