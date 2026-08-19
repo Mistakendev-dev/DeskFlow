@@ -1,11 +1,13 @@
 ﻿node_modules/
 dist/
 build/
+!build/README.md
 out/
 release/
 .env
 .env.*
 !.env.example
+LICENSE_KEYS.md
 *.log
 .vscode/
 .idea/
